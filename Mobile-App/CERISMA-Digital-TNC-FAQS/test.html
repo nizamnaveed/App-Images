@@ -1,113 +1,282 @@
-<!-- userBodyTop goes here -->
-<div class="header">
- <p class="Header Normal DocDefaults "></p>
- <p class="Header Normal DocDefaults ">&nbsp;</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Payvay FAQs</title>
+<style>
+  /* Change the brand colours here */
+  :root {
+    color-scheme: light;
+    --brand: #000000;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #111111;
+    --muted: #4d4d4d;
+    --line: #dcdcdc;
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); }
+
+  .pv-faq, .pv-faq * { box-sizing: border-box; }
+  .pv-faq {
+    color: var(--text);
+    background: var(--bg);
+    font: 400 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow-wrap: break-word;
+  }
+
+  .pv-head {
+    background: var(--surface);
+    color: var(--text);
+    padding: calc(28px + env(safe-area-inset-top)) 20px 20px;
+  }
+  .pv-head > div, .pv-main { max-width: 720px; margin: 0 auto; }
+  .pv-head h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.4rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .pv-head p { margin: 8px 0 0; color: var(--muted); }
+
+  .pv-main {
+    position: relative;
+    padding: 0 max(12px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  .pv-list {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .pv-list details + details { border-top: 1px solid var(--line); }
+  .pv-list summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 14px 16px;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pv-list summary::-webkit-details-marker { display: none; }
+  .pv-list summary::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-right: 2px solid var(--brand);
+    border-bottom: 2px solid var(--brand);
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .pv-list details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+  .pv-list details[open] > summary { color: var(--brand); }
+  .pv-faq summary:focus-visible, .pv-faq a:focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: -3px;
+  }
+
+  .pv-answer { padding: 0 16px 18px; color: var(--muted); }
+  .pv-answer p { margin: 0; }
+  .pv-answer ul { margin: 8px 0 0; padding-left: 20px; }
+  .pv-answer li + li { margin-top: 4px; }
+  .pv-answer li::marker { color: var(--brand); }
+
+  /* Limits table: stacked on phones, a normal table from 520px */
+  .pv-limits { width: 100%; margin-top: 12px; border-collapse: collapse; color: var(--text); }
+  .pv-limits thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pv-limits, .pv-limits tbody, .pv-limits tr, .pv-limits th, .pv-limits td { display: block; }
+  .pv-limits tr { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .pv-limits tbody th { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+  .pv-limits td {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .pv-limits td + td { border-top: 1px solid var(--line); }
+  .pv-limits td::before { content: attr(data-label); font-weight: 400; color: var(--muted); }
+
+  @media (min-width: 520px) {
+    .pv-limits { display: table; }
+    .pv-limits thead { position: static; display: table-header-group; width: auto; height: auto; overflow: visible; clip-path: none; }
+    .pv-limits tbody { display: table-row-group; }
+    .pv-limits tr { display: table-row; }
+    .pv-limits th, .pv-limits td { display: table-cell; padding: 10px 14px; border: 1px solid var(--line); text-align: left; }
+    .pv-limits thead th { font-size: 0.875rem; }
+    .pv-limits td::before { content: none; }
+  }
+
+  .pv-support {
+    margin-top: 16px;
+    padding: 20px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .pv-support h2 { margin: 0 0 4px; font-size: 1.15rem; line-height: 1.35; }
+  .pv-support p { margin: 0 0 16px; color: var(--muted); }
+  .pv-actions { display: grid; gap: 10px; }
+  .pv-actions a {
+    display: block;
+    padding: 13px 16px;
+    border: 1.5px solid var(--brand);
+    border-radius: 10px;
+    color: var(--brand);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  @media (min-width: 600px) {
+    .pv-head { padding-top: 48px; padding-bottom: 28px; }
+    .pv-main { padding-left: 24px; padding-right: 24px; }
+    .pv-main { max-width: 768px; }
+    .pv-list summary { padding: 18px 24px; font-size: 1.05rem; }
+    .pv-answer { padding: 0 24px 22px; }
+    .pv-support { padding: 24px; }
+    .pv-actions { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="pv-faq">
+
+  <header class="pv-head">
+    <div>
+      <h1>Frequently Asked Questions</h1>
+      <p>Accounts, transfers, limits and security at Payvay.</p>
+    </div>
+  </header>
+
+  <main class="pv-main">
+    <div class="pv-list">
+
+      <details open>
+        <summary>What is Payvay?</summary>
+        <div class="pv-answer"><p>Payvay is a digital financial services provider operating under a pilot license issued by the State Bank of Pakistan (SBP). Our platform offers secure and user-friendly solutions for essential financial transactions, including digital wallets, fund transfers, bill payments, and more.</p></div>
+      </details>
+
+      <details>
+        <summary>Is Payvay regulated by the State Bank of Pakistan (SBP)?</summary>
+        <div class="pv-answer"><p>Yes, Payvay is fully regulated under the Electronic Money Institution (EMI) framework established by the SBP. This ensures our operations adhere to strict regulatory standards for security and compliance.</p></div>
+      </details>
+
+      <details>
+        <summary>Who is eligible to open an account with Payvay?</summary>
+        <div class="pv-answer"><p>Any Pakistani citizen aged 18 or above with a valid Computerized National Identity Card (CNIC) or Smart National Identity Card (SNIC) can open an account through the Payvay mobile application.</p></div>
+      </details>
+
+      <details>
+        <summary>What services does Payvay offer?</summary>
+        <div class="pv-answer">
+          <p>Our services include:</p>
+          <ul>
+            <li>Secure digital wallet for money storage</li>
+            <li>Instant fund transfers via Inter-Bank Funds Transfer (IBFT)</li>
+            <li>Wallet-to-wallet transfers</li>
+            <li>Bill payments</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>How can I add funds to my Payvay wallet?</summary>
+        <div class="pv-answer"><p>You can add money by initiating an IBFT from any bank account to your Payvay wallet.</p></div>
+      </details>
+
+      <details>
+        <summary>How can I withdraw funds from my Payvay wallet?</summary>
+        <div class="pv-answer">
+          <p>Funds can be withdrawn via:</p>
+          <ul>
+            <li>IBFT to any bank account</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>What are the transaction and account limits?</summary>
+        <div class="pv-answer">
+          <p>Transaction and account limits are mentioned below:</p>
+          <table class="pv-limits">
+            <thead>
+              <tr><th scope="col">Tier</th><th scope="col">Daily Transaction Limit</th><th scope="col">Monthly Limit</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Level 1</th>
+                <td data-label="Daily Transaction Limit">PKR 10,000</td>
+                <td data-label="Monthly Limit">PKR 200,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details>
+        <summary>How can I close my Payvay account?</summary>
+        <div class="pv-answer"><p>To close your account, please contact our customer support team. Ensure that your wallet balance is zero before initiating the closure process.</p></div>
+      </details>
+
+      <details>
+        <summary>Can I transfer funds to other banks?</summary>
+        <div class="pv-answer"><p>Yes, Payvay supports Inter-Bank Funds Transfer (IBFT) to any bank or mobile account as well as Payvay users within Pakistan.</p></div>
+      </details>
+
+      <details>
+        <summary>What types of payments can I make with Payvay?</summary>
+        <div class="pv-answer"><p>You can pay utility bills, mobile top-ups, and other supported services directly through the Payvay app.</p></div>
+      </details>
+
+      <details>
+        <summary>Are transactions secure?</summary>
+        <div class="pv-answer"><p>Yes. Payvay employs end-to-end encryption and adheres to industry-standard security protocols to protect your data and funds.</p></div>
+      </details>
+
+      <details>
+        <summary>What are the fees associated with Payvay services?</summary>
+        <div class="pv-answer"><p>For detailed information on fees, please refer to the "Schedule of Charges" available within the app or on our official website.</p></div>
+      </details>
+
+      <details>
+        <summary>Is my personal data safe with Payvay?</summary>
+        <div class="pv-answer"><p>Yes. We follow stringent data protection policies and comply with the SBP’s regulatory standards for EMI operations to ensure your personal information remains secure.</p></div>
+      </details>
+
+      <details>
+        <summary>What should I do if I suspect unauthorized access or a security issue?</summary>
+        <div class="pv-answer"><p>Immediately contact our support team and report the issue to help us safeguard your account.</p></div>
+      </details>
+
+      <details>
+        <summary>How can I reset my app password?</summary>
+        <div class="pv-answer"><p>Use the 'Forgot Password' option on the login screen and follow the instructions to reset your password.</p></div>
+      </details>
+
+    </div>
+
+    <section class="pv-support">
+      <h2>How can I contact Payvay support?</h2>
+      <p>You can contact Payvay support by calling our 24/7 helpline or by emailing us.</p>
+      <div class="pv-actions">
+        <a href="tel:080003000">Call 0800-03000</a>
+        <a href="mailto:info@payvay.net">Email info@payvay.net</a>
+      </div>
+    </section>
+  </main>
+
 </div>
-<div class="document">
- <p class="Normal DocDefaults " style="text-align: center;">Frequently Asked Questions (FAQs)</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">What is Payvay?
-  <br>
-  Payvay is a digital financial services provider operating under a pilot license issued by the State Bank of Pakistan (SBP). Our platform offers secure and user-friendly solutions for essential financial transactions, including digital wallets, fund transfers, bill payments, and more.</li>
- <p class="normal0 Normal DocDefaults " style="position: relative; margin-left: 0.28in;margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">Is Payvay regulated by the State Bank of Pakistan (SBP)?
-  <br>
-  Yes, Payvay is fully regulated under the Electronic Money Institution (EMI) framework established by the SBP. This ensures our operations adhere to strict regulatory standards for security and compliance.</li>
- <p class="normal0 Normal DocDefaults " style="margin-top: 0in;margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">Who is eligible to open an account with Payvay?
-  <br>
-  Any Pakistani citizen aged 18 or above with a valid Computerized National Identity Card (CNIC) or Smart National Identity Card (SNIC) can open an account through the Payvay mobile application.</li>
- <p class="ListParagraph Normal DocDefaults " style="margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">What services does Payvay offer?
-  <br>
-  A: Our services include:</li>
- <li class="Normal1 Normal DocDefaults " style="display: list-item;">Secure digital wallet for money storage</li>
- <li class="Normal1 Normal DocDefaults " style="display: list-item;">Instant fund transfers via Inter-Bank Funds Transfer (IBFT)</li>
- <li class="Normal1 Normal DocDefaults " style="display: list-item;">Wallet-to-wallet transfers</li>
- <li class="Normal1 Normal DocDefaults " style="display: list-item;">Bill payments</li>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">How can I add funds to my Payvay wallet?
-  <br>
-  You can add money by initiating an IBFT from any bank account to your Payvay wallet.</li>
- <p class="normal0 Normal DocDefaults " style="position: relative; margin-left: 0.28in;margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">How can I withdraw funds from my Payvay wallet?
-  <br>
-  Funds can be withdrawn via:</li>
- <li class="Normal1 Normal DocDefaults " style="display: list-item;">IBFT to any bank account</li>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">What are the transaction and account limits?
-  <br>
-  Transaction and account limits are mentioned below:</li>
- <table id="docx4j_tbl_0" style="border-bottom-style: solid;border-bottom-width: 0.26mm;border-bottom-color: #000000;border-left-style: solid;border-left-width: 0.26mm;border-left-color: #000000;border-right-style: solid;border-right-width: 0.26mm;border-right-color: #000000;border-top-style: solid;border-top-width: 0.26mm;border-top-color: #000000;position: relative; margin-left: 0.99in;table-layout: fixed;vertical-align: top;border-collapse: collapse;width: 94mm;">
-  <colgroup>
-   <col style="width: 17.84%;">
-   <col style="width: 50.03%;">
-   <col style="width: 32.13%;">
-  </colgroup>
-  <tbody>
-   <tr>
-    <td style="border-bottom-style: solid;border-bottom-width: 0.26mm;border-bottom-color: #000000;border-left-style: solid;border-left-width: 0.26mm;border-left-color: #000000;border-right-style: solid;border-right-width: 0.26mm;border-right-color: #000000;border-top-style: solid;border-top-width: 0.26mm;border-top-color: #000000;padding-bottom: 0mm;padding-left: 1.91mm;padding-right: 1.91mm;padding-top: 0mm;vertical-align: middle;">
-     <p class="normal-tablegrid-br Normal DocDefaults " style="margin-bottom: 0.11in;line-height: 115%;">Tier</p>
-    </td>
-    <td style="border-bottom-style: solid;border-bottom-width: 0.26mm;border-bottom-color: #000000;border-left-style: solid;border-left-width: 0.26mm;border-left-color: #000000;border-right-style: solid;border-right-width: 0.26mm;border-right-color: #000000;border-top-style: solid;border-top-width: 0.26mm;border-top-color: #000000;padding-bottom: 0mm;padding-left: 1.91mm;padding-right: 1.91mm;padding-top: 0mm;vertical-align: middle;">
-     <p class="normal-tablegrid-br Normal DocDefaults " style="margin-bottom: 0.11in;line-height: 115%;">Daily Transaction Limit</p>
-    </td>
-    <td style="border-bottom-style: solid;border-bottom-width: 0.26mm;border-bottom-color: #000000;border-left-style: solid;border-left-width: 0.26mm;border-left-color: #000000;border-right-style: solid;border-right-width: 0.26mm;border-right-color: #000000;border-top-style: solid;border-top-width: 0.26mm;border-top-color: #000000;padding-bottom: 0mm;padding-left: 1.91mm;padding-right: 1.91mm;padding-top: 0mm;vertical-align: middle;">
-     <p class="normal-tablegrid-br Normal DocDefaults " style="margin-bottom: 0.11in;line-height: 115%;">Monthly Limit</p>
-    </td>
-   </tr>
-   <tr>
-    <td style="border-bottom-style: solid;border-bottom-width: 0.26mm;border-bottom-color: #000000;border-left-style: solid;border-left-width: 0.26mm;border-left-color: #000000;border-right-style: solid;border-right-width: 0.26mm;border-right-color: #000000;border-top-style: solid;border-top-width: 0.26mm;border-top-color: #000000;padding-bottom: 0mm;padding-left: 1.91mm;padding-right: 1.91mm;padding-top: 0mm;vertical-align: middle;">
-     <p class="normal-tablegrid-br Normal DocDefaults " style="margin-bottom: 0.11in;line-height: 115%;">Level 1</p>
-    </td>
-    <td style="border-bottom-style: solid;border-bottom-width: 0.26mm;border-bottom-color: #000000;border-left-style: solid;border-left-width: 0.26mm;border-left-color: #000000;border-right-style: solid;border-right-width: 0.26mm;border-right-color: #000000;border-top-style: solid;border-top-width: 0.26mm;border-top-color: #000000;padding-bottom: 0mm;padding-left: 1.91mm;padding-right: 1.91mm;padding-top: 0mm;vertical-align: middle;">
-     <p class="normal-tablegrid-br Normal DocDefaults " style="margin-bottom: 0.11in;line-height: 115%;">PKR 10,000</p>
-    </td>
-    <td style="border-bottom-style: solid;border-bottom-width: 0.26mm;border-bottom-color: #000000;border-left-style: solid;border-left-width: 0.26mm;border-left-color: #000000;border-right-style: solid;border-right-width: 0.26mm;border-right-color: #000000;border-top-style: solid;border-top-width: 0.26mm;border-top-color: #000000;padding-bottom: 0mm;padding-left: 1.91mm;padding-right: 1.91mm;padding-top: 0mm;vertical-align: middle;">
-     <p class="normal-tablegrid-br Normal DocDefaults " style="margin-bottom: 0.11in;line-height: 115%;">PKR 200,000</p>
-    </td>
-   </tr>
-  </tbody>
- </table>
- <p class="normal0 Normal DocDefaults ">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">How can I close my Payvay account?
-  <br>
-  To close your account, please contact our customer support team. Ensure that your wallet balance is zero before initiating the closure process.</li>
- <p class="normal0 Normal DocDefaults " style="position: relative; margin-left: 0.28in;margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">Can I transfer funds to other banks?
-  <br>
-  Yes, Payvay supports Inter-Bank Funds Transfer (IBFT) to any bank or mobile account as well as Payvay users within Pakistan.</li>
- <p class="ListParagraph Normal DocDefaults " style="margin-bottom: 0in;">&nbsp;</p>
- <p class="normal0 Normal DocDefaults " style="margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">What types of payments can I make with Payvay?
-  <br>
-  You can pay utility bills, mobile top-ups, and other supported services directly through the Payvay app.</li>
- <p class="normal0 Normal DocDefaults " style="margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">Are transactions secure?
-  <br>
-  Yes. Payvay employs end-to-end encryption and adheres to industry-standard security protocols to protect your data and funds.</li>
- <p class="normal0 Normal DocDefaults " style="margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">What are the fees associated with Payvay services?
-  <br>
-  For detailed information on fees, please refer to the "Schedule of Charges" available within the app or on our official website.</li>
- <p class="normal0 Normal DocDefaults " style="margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">Is my personal data safe with Payvay?
-  <br>
-  Yes. We follow stringent data protection policies and comply with the SBP’s regulatory standards for EMI operations to ensure your personal information remains secure.</li>
- <p class="normal0 Normal DocDefaults " style="margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">What should I do if I suspect unauthorized access or a security issue?
-  <br>
-  Immediately contact our support team and report the issue to help us safeguard your account.</li>
- <p class="normal0 Normal DocDefaults " style="margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">How can I reset my app password?
-  <br>
-  Use the 'Forgot Password' option on the login screen and follow the instructions to reset your password.</li>
- <p class="normal0 Normal DocDefaults " style="position: relative; margin-left: 0.28in;margin-bottom: 0in;">&nbsp;</p>
- <li class="normal0 Normal DocDefaults " style="display: list-item;">How can I contact Payvay support?</li>
- <p class="normal0 Normal DocDefaults " style="position: relative; margin-left: 0.28in;">You can contact Payvay support by calling our 24/7 helpline 0800-03000 or by emailing us at <a href="mailto:info@payvay.net">info@payvay.net</a></p>
-</div>
-<div class="footnotes">
- <p class="Normal DocDefaults " style="margin-bottom: 0in;line-height: 100%;">&nbsp;</p>
-</div>
-<div class="footer">
- <p class="Footer Normal DocDefaults " style="text-align: right;">Page 1 of 1</p>
- <p class="Footer Normal DocDefaults ">&nbsp;</p>
-</div>
-<!-- userBodyTail goes here -->
+</body>
+</html>
